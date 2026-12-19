@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>¡Listo! · Penguin Rivalry</title>
+  <meta name="title-es" content="¡Listo! · Penguin Rivalry">
+  <meta name="title-pt" content="Pronto! · Penguin Rivalry">
+  <meta name="title-en" content="Done! · Penguin Rivalry">
+  <link rel="icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/lang.js"></script>
+  <script>
+    // ?ok=0 = no se pudo iniciar sesión (lo manda la función auth-bridge).
+    document.addEventListener("DOMContentLoaded", function () {
+      var failed = new URLSearchParams(location.search).get("ok") === "0";
+      document.querySelectorAll(failed ? ".good" : ".bad").forEach(function (el) { el.hidden = true; });
+    });
+  </script>
+</head>
+<body>
+<main class="done">
+  <img src="../assets/icon.png" alt="Penguin Rivalry">
+
+  <section data-lang="es" class="on">
+    <div class="good"><h1>¡Listo!</h1><p>Ya podés cerrar esta página y volver a <b>Penguin Rivalry</b>.</p></div>
+    <div class="bad"><h1>Uy...</h1><p>No se pudo iniciar sesión. Volvé al juego e intentá de nuevo.</p></div>
+  </section>
+  <section data-lang="pt">
+    <div class="good"><h1>Pronto!</h1><p>Você já pode fechar esta página e voltar ao <b>Penguin Rivalry</b>.</p></div>
+    <div class="bad"><h1>Ops...</h1><p>Não foi possível entrar. Volte ao jogo e tente de novo.</p></div>
+  </section>
+  <section data-lang="en">
+    <div class="good"><h1>Done!</h1><p>You can close this page and go back to <b>Penguin Rivalry</b>.</p></div>
+    <div class="bad"><h1>Oops...</h1><p>Sign-in failed. Go back to the game and try again.</p></div>
+  </section>
+</main>
+</body>
+</html>

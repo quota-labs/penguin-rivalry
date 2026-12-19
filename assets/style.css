@@ -1,0 +1,165 @@
+/* Penguin Rivalry — estilo del sitio (mismos colores y letra que el juego). */
+@font-face {
+  font-family: "Fredoka";
+  src: url("Fredoka.ttf") format("truetype");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+:root {
+  --navy: #1b2440;
+  --ink: #2c3a5c;
+  --soft: #5a6a8a;
+  --orange: #ff9a2b;
+  --orange-dark: #e07a10;
+  --blue: #3a86e6;
+  --card: #f7fafd;
+}
+
+* { box-sizing: border-box; }
+
+html { background: #bfe6fb; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Fredoka", system-ui, sans-serif;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.55;
+  background:
+    linear-gradient(180deg, #4f9ce8 0%, #8cc8f5 45%, #d4effc 100%) fixed;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 18px 48px;
+}
+
+/* Encabezado con el ícono */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 22px;
+  text-decoration: none;
+}
+.brand img {
+  width: 84px;
+  height: 84px;
+  border-radius: 22px;
+  box-shadow: 0 6px 0 rgba(20, 40, 80, 0.25);
+}
+.brand .name {
+  font-size: 2.3rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  -webkit-text-stroke: 7px var(--navy);
+  paint-order: stroke fill;
+}
+.brand .name span { color: var(--orange); }
+.brand .tag {
+  margin: 6px 0 0;
+  color: #fff;
+  font-weight: 600;
+  text-shadow: 0 2px 0 rgba(20, 40, 80, 0.35);
+}
+
+.card {
+  background: var(--card);
+  border-radius: 26px;
+  padding: 24px 26px;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 0 rgba(30, 60, 110, 0.18);
+}
+
+h1, h2, h3 { color: var(--navy); line-height: 1.2; }
+h1 { font-size: 1.8rem; margin: 0 0 6px; }
+h2 { font-size: 1.15rem; margin: 26px 0 6px; }
+.card > h2:first-child { margin-top: 0; }
+p { margin: 8px 0; }
+ul { margin: 8px 0; padding-left: 22px; }
+li { margin: 4px 0; }
+a { color: var(--blue); font-weight: 600; }
+.muted { color: var(--soft); font-size: 0.95rem; }
+
+/* Botones */
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 18px;
+  background: var(--blue);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  box-shadow: 0 5px 0 #2160b0;
+}
+.btn.orange { background: var(--orange); box-shadow: 0 5px 0 var(--orange-dark); }
+.btn.soft { background: #a3b1c6; box-shadow: 0 5px 0 #7d8ba0; }
+
+/* Selector de idioma */
+.langs { display: flex; gap: 8px; justify-content: flex-end; margin-bottom: 10px; }
+.langs button {
+  font: inherit;
+  border: 0;
+  border-radius: 14px;
+  padding: 5px 13px;
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--navy);
+  cursor: pointer;
+}
+.langs button.on { background: var(--orange); color: #fff; }
+
+/* Cada página tiene el texto en 3 idiomas; se muestra uno. */
+[data-lang] { display: none; }
+[data-lang].on { display: block; }
+
+/* Pasos numerados */
+ol.steps { padding-left: 0; list-style: none; counter-reset: s; }
+ol.steps li {
+  counter-increment: s;
+  position: relative;
+  padding-left: 44px;
+  margin: 12px 0;
+}
+ol.steps li::before {
+  content: counter(s);
+  position: absolute;
+  left: 0;
+  top: -2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  line-height: 32px;
+}
+
+/* Página "¡Listo!" */
+.done { text-align: center; padding-top: 8vh; }
+.done img { width: 140px; height: 140px; border-radius: 34px; box-shadow: 0 8px 0 rgba(20, 40, 80, 0.25); }
+.done h1 {
+  font-size: 3rem;
+  color: #fff;
+  -webkit-text-stroke: 9px var(--navy);
+  paint-order: stroke fill;
+  margin: 22px 0 8px;
+}
+.done p { font-size: 1.25rem; color: var(--navy); }
+
+footer { text-align: center; color: var(--navy); margin-top: 28px; font-size: 0.95rem; }
+footer a { color: var(--navy); }
+
+/* Celulares angostos */
+@media (max-width: 480px) {
+  .brand { gap: 12px; }
+  .brand img { width: 62px; height: 62px; border-radius: 16px; }
+  .brand .name { font-size: 1.6rem; -webkit-text-stroke-width: 5px; }
+  .card { padding: 20px 18px; border-radius: 22px; }
+  .done h1 { font-size: 2.4rem; }
+}
