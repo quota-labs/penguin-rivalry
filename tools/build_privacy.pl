@@ -26,7 +26,9 @@ sub esc {
 
 my $sections = "";
 for my $lang (qw(es pt en)) {
-  open(my $fh, "<", "$root/legal/terms_$lang.txt") or die "No encuentro terms_$lang.txt";
+  # En español la web usa la versión formal (sin voseo ni tuteo): terms_es_web.txt
+  my $file = $lang eq "es" ? "terms_es_web" : "terms_$lang";
+  open(my $fh, "<", "$root/legal/$file.txt") or die "No encuentro $file.txt";
   my @lines = <$fh>;
   close $fh;
   chomp @lines;
